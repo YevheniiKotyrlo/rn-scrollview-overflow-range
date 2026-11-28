@@ -6,7 +6,7 @@ React Native 0.90.0-nightly-20261127-7a2d1d257, from the [React Native reproduce
 
 By hand, on an Android device:
 
-1. Build and install the release APK: `cd ReproducerApp/android && ./gradlew assembleRelease && adb install -r app/build/outputs/apk/release/app-release.apk`.
+1. Build and install the release APK: `cd ReproducerApp && yarn install && cd android && ./gradlew assembleRelease && adb install -r app/build/outputs/apk/release/app-release.apk`.
 2. Open the app and try to scroll down to the red View below the gray one: the ScrollView does not move.
 
 Scripted: `./reproduce.sh`, with one Android device attached (`ANDROID_SERIAL` picks one of several) and node, yarn and a JDK installed, builds and installs the app and reads the line the app shows. It exits 1 while the offset reached stays short of `scrollHeight - clientHeight`, 0 once it reaches it, and 2 when a step fails.
